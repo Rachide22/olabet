@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sala de sinais</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #030618;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: linear-gradient(180deg, #060c26 0%, #0b0f22 100%);
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0, 234, 255, 0.15);
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #00eaff;
+      font-size: 1.8em;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      text-transform: lowercase;
+    }
+
+    .status {
+      font-size: 0.9em;
+      color: #aaa;
+      margin-top: 4px;
+      text-transform: lowercase;
+    }
+
+    .alerta {
+      margin-top: 18px;
+      background: rgba(0,255,255,0.05);
+      border-left: 4px solid #00eaff;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 0.9em;
+      text-transform: lowercase;
+    }
+
+    .online {
+      color: #00ff99;
+      font-weight: 600;
+      margin: 15px 0;
+      text-transform: lowercase;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+      color: #fff;
+      display: inline-block;
+      min-width: 130px;
+      text-transform: lowercase;
+    }
+
+    .btn-registro {
+      background: linear-gradient(90deg, #ff5500, #ff7b00);
+      box-shadow: 0 0 10px rgba(255,85,0,0.4);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(90deg, #00eaff, #3cf6ff);
+      color: #002831;
+      box-shadow: 0 0 10px rgba(0,234,255,0.3);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    .contador {
+      color: #ffae00;
+      font-weight: 600;
+      margin-bottom: 4px;
+      text-transform: lowercase;
+    }
+
+    .notificacao {
+      color: #ddd;
+      font-size: 0.85em;
+      margin-bottom: 12px;
+      text-transform: lowercase;
+    }
+
+    h3 {
+      color: #00eaff;
+      margin-top: 12px;
+      font-size: 1em;
+      text-align: left;
+      text-transform: lowercase;
+    }
+
+    .entrada {
+      background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.08));
+      border-radius: 10px;
+      padding: 10px;
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95em;
+      align-items: center;
+      text-transform: lowercase;
+    }
+
+    .hora {
+      color: #ccc;
+      font-weight: 600;
+      font-size: 0.9em;
+    }
+
+    .azul { color: #39aaff; }
+    .rosa { color: #ff66b2; }
+    .roxo { color: #a26bff; }
+
+    .demo {
+      background: rgba(0,255,0,0.08);
+      color: #0f0;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 14px;
+      font-size: 0.9em;
+      text-transform: lowercase;
+    }
+
+    footer {
+      margin-top: 12px;
+      font-size: 0.8em;
+      color: #888;
+      text-transform: lowercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 sala de sinais</h1>
+    <div class="status">sinais automáticos 24/7 • atualização a cada 1 minuto</div>
+
+    <div class="alerta">
+      <strong>📢 caro jogador:</strong><br>
+      para garantir acesso total aos sinais, crie sua conta na plataforma recomendada. se já possui, aguarde os sinais abaixo.
+    </div>
+
+    <p class="online" id="online">🟢 332 pessoas online</p>
+
+    <div class="buttons">
+      <a href="https://media1.placard.co.mz/redirect.aspx?pid=2229&bid=1514" class="btn btn-registro">🔥 criar conta</a>
+      <a href="https://chat.whatsapp.com/CsawhJMpl9iAeGvShuedyc?mode=ems_copy_t" class="btn btn-whatsapp">💬 grupo vip</a>
+    </div>
+
+    <div class="contador">⏳ próximo sinal em <strong id="contador">60</strong>s</div>
+    <div class="notificacao">🔔 novos sinais automáticos a cada minuto</div>
+
+    <h3>📊 entradas confirmadas</h3>
+    <div id="lista-sinais">
+      <div class="entrada"><span class="hora">15:01:32</span> <span class="azul">azul • 1.44x</span></div>
+      <div class="entrada"><span class="hora">15:02:32</span> <span class="rosa">rosa • 25.9x</span></div>
+      <div class="entrada"><span class="hora">15:03:32</span> <span class="roxo">roxo • 6.76x</span></div>
+    </div>
+
+    <div class="demo" id="demo">✅ demonstração: mário lucrou 6519,92 mt com 🌹 19.12x</div>
+
+    <footer>use com responsabilidade. resultados passados não garantem lucros futuros.</footer>
+  </div>
+
+  <!-- som de alerta -->
+  <audio id="som-alerta" preload="auto">
+    <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
+  </audio>
+
+  <script>
+    let tempo = 60;
+    const contador = document.getElementById('contador');
+    const online = document.getElementById('online');
+    const lista = document.getElementById('lista-sinais');
+    const demo = document.getElementById('demo');
+    const som = document.getElementById('som-alerta');
+
+    // contador regressivo e atualização automática
+    setInterval(() => {
+      contador.textContent = tempo;
+      tempo--;
+      if (tempo < 0) {
+        tempo = 60;
+        gerarNovosSinais();
+      }
+    }, 1000);
+
+    // simulação de pessoas online
+    setInterval(() => {
+      const pessoas = 320 + Math.floor(Math.random() * 80);
+      online.textContent = `🟢 ${pessoas} pessoas online`;
+    }, 5000);
+
+    // gerar novos sinais
+    function gerarNovosSinais() {
+      const cores = [
+        { nome: "azul", classe: "azul" },
+        { nome: "rosa", classe: "rosa" },
+        { nome: "roxo", classe: "roxo" }
+      ];
+
+      lista.innerHTML = "";
+
+      for (let i = 0; i < 3; i++) {
+        const hora = new Date();
+        const horaStr = hora.toLocaleTimeString("pt-PT", { hour12: false });
+        const cor = cores[Math.floor(Math.random() * cores.length)];
+        const mult = (Math.random() * 20 + 1).toFixed(2);
+
+        const div = document.createElement("div");
+        div.className = "entrada";
+        div.innerHTML = `<span class="hora">${horaStr}</span> <span class="${cor.classe}">${cor.nome} • ${mult}x</span>`;
+        lista.appendChild(div);
+      }
+
+      const corDemo = cores[Math.floor(Math.random() * cores.length)];
+      const multDemo = (Math.random() * 20 + 1).toFixed(2);
+      const lucro = (Math.random() * 9000 + 500).toFixed(2);
+      demo.textContent = `✅ demonstração: mário lucrou ${lucro} mt com ${corDemo.nome} ${multDemo}x`;
+
+      som.currentTime = 0;
+      som.play();
+    }
+
+    gerarNovosSinais();
+  </script>
+</body>
+</html>
